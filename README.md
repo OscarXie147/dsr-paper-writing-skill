@@ -79,4 +79,4 @@ MIT
 
 ## Author
 
-Created by OscarXie147 for academic research use.
+Created by Oscar Jianing Xie for academic research use.
