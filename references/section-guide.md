@@ -169,6 +169,23 @@ Describe the DSR process model adopted and justify methodological choices.
 - Include a figure showing the DSRM process adapted to your research (see Peffers et al. 2007, Figure 1)
 - Indicate which entry point you used
 
+**Resources required per activity** (Peffers et al. 2007): each activity draws on a specific kind of input knowledge — naming it explicitly in your Methodology section shows reviewers you understand *why* the activity was feasible, not just *that* you did it.
+
+| Activity | Resources required |
+|---|---|
+| 1. Problem identification & motivation | Knowledge of the state of the problem and the importance of its solution |
+| 2. Objectives of a solution | Knowledge of the state of problems and current solutions (if any) and their efficacy |
+| 3. Design and development | Knowledge of theory that can be brought to bear in a solution |
+| 4. Demonstration | Effective knowledge of how to use the artifact to solve the problem |
+| 5. Evaluation | Knowledge of relevant metrics and analysis techniques |
+| 6. Communication | Knowledge of the disciplinary culture (i.e., the target venue's conventions) |
+
+**Four real entry-point examples** (from Peffers et al. 2007's own demonstration cases — see `worked-examples.md` for the full walkthroughs):
+- **Problem-centered** (start at Activity 1): the CATCH community-health data warehouse — researchers started from an observed practical problem (health data was too labor-intensive to gather) and moved forward through all six activities.
+- **Objective-centered** (start at Activity 2): the MBA Technologies software-reuse measure — a client need (assessing reuse rates) directly defined the solution's objectives before any design work began.
+- **Design-and-development-centered** (start at Activity 3): the CGUsipClient SIP video/voice application — an emerging technical standard already existed; the research began by designing an artifact around it, then retroactively justified problem relevance.
+- **Client/context-initiated** (start at Activity 4): the Digia critical-success-chains (CSC) method — a client's request for a working solution came first; researchers applied rigor to the existing practical solution after the fact.
+
 #### 6.3 Research Activities and Methods
 - Describe specific methods for each DSRM activity
 - Common modes of inquiry (Thuan et al. 2019): Developmental (51%), Mixed developmental+evaluative (37.5%), Evaluative only (3.8%)
@@ -359,6 +376,8 @@ Communicate the problem, artifact, utility, novelty, design rigor, and effective
 - Do not introduce new information
 - "Communicate the problem and its importance, the artifact, its utility and novelty, the rigor of its design, and its effectiveness" (Peffers et al. 2007)
 - End with a forward-looking statement about future research or practical deployment
+
+**Why the whole paper's structure follows Activity 6**: Peffers et al. (2007) note that the DSRM's six activities can be used directly to structure the entire paper, "just as the nominal structure of an empirical research process (problem definition, literature review, hypothesis development, data collection, analysis, results, discussion, and conclusion) is a common structure for empirical research papers." In other words, Communication isn't just the final section — it's the reason the other 11 sections of this guide exist in the order they do. If you're ever unsure how to structure a section, ask which DSRM activity it communicates and follow that activity's own logic (objective → method → result).
 
 ---
 

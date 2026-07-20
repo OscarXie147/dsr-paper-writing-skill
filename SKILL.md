@@ -10,7 +10,7 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.0'
+  version: '1.1'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
@@ -51,6 +51,7 @@ A DSR paper typically follows this structure, mapping to the DSRM six activities
 For detailed section-by-section writing instructions, load `references/section-guide.md`.
 For research question formulation guidance, load `references/research-questions.md`.
 For the evaluation checklist, load `references/checklist.md`.
+For four fully worked DSRM examples (one per research entry point, drawn from Peffers et al. 2007's own demonstration cases), load `references/worked-examples.md`.
 
 ## Instructions
 
@@ -69,9 +70,11 @@ Before writing, determine:
    - Design & development-centered initiation (start from Activity 3)
    - Client/context-initiated (start from Activity 4)
 
+   For a real published example of each entry point, load `references/worked-examples.md`.
+
 ### Step 2: Formulate Research Questions
 
-Load `references/research-questions.md` for the full DSR RQ typology. Key patterns:
+Load `references/research-questions.md` for the full DSR RQ typology and a practical seven-element worksheet for constructing your own RQ from scratch. Key patterns:
 
 - **Process questions** (76.9% of DSR papers): "How can we [process/use/evaluate/represent/implement] X?"
 - **Product questions** (19.2%): "Which [components/properties/requirements] define X?"

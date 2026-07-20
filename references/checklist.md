@@ -115,3 +115,26 @@ Use this checklist to validate a Design Science Research paper against establish
 | Low (acceptable for conference) | Informed argument, Scenarios, Illustrative example |
 | Medium (acceptable for journal) | Case study, Expert evaluation, Field study |
 | High (preferred for top journals) | Controlled experiment, Simulation, Multi-case field study |
+
+---
+
+## Anticipating Reviewer Questions
+
+Two objections come up often enough in DSR review that it's worth pre-empting them directly in the paper rather than waiting for a reviewer to raise them.
+
+### "Isn't this just action research / a consulting write-up?"
+
+Reviewers sometimes conflate DSR with action research, especially when the entry point is client- or context-initiated (see `worked-examples.md`, Case 4). Peffers et al. (2007) note the two paradigms share substantial assumptions and are genuinely hard to distinguish cleanly, but offer a usable distinction:
+- **DSR's origin and center of interest**: design as a component of engineering/computer-science research; the design artifact and the proof of its usefulness are the central contribution.
+- **Action research's origin and center of interest**: the researcher as an "active participant" in an organizational context; the focus is the organizational context and the search for solutions within it, not the designed artifact per se.
+
+**How to pre-empt this in your paper**: if your entry point is client/context-initiated, explicitly state that the contribution is the *designed artifact and its generalizable design principles* (not the organizational intervention itself), and show that you retroactively applied the same rigor (theory grounding, evaluation against objectives) a problem-centered study would have applied from the start.
+
+### "Why didn't you follow the DSRM steps in strict 1→6 order?"
+
+The DSRM is explicitly a *nominal* sequence, not a rigid requirement. Peffers et al. (2007) themselves note that a research methodology "should account, as far as it is practical, for the research process in use" rather than forcing research into an idealized order after the fact. If your project deviated from the nominal sequence, name which of these (or similar) applies instead of treating the deviation as a weakness to hide:
+1. **Different entry point** — you legitimately started at Activity 2, 3, or 4 (see the four entry-point types); state this explicitly in the Methodology section rather than silently narrating events as if you started at Activity 1.
+2. **Iteration back to Design** — Evaluation results led you to revisit Activity 3 before proceeding to Communication. This is expected DSRM behavior ("researchers can decide whether to iterate back to activity 3"), not a flaw — describe the iteration and what changed.
+3. **Context-specific process needs** — your research stream (e.g., requirements-engineering methods, a specific engineering sub-discipline) may warrant additional process elements beyond the nominal six; justify the addition with reference to that stream's own methodological literature rather than DSRM alone.
+
+**What not to do**: don't retrofit a false linear narrative onto non-linear research just to look DSRM-compliant — reviewers who know the methodology will notice the seams, and an honestly-described entry point is more convincing than a fabricated problem-first story.

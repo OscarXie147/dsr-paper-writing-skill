@@ -19,8 +19,9 @@ dsr-paper-writing/
 ├── README.md                             # This file
 └── references/
     ├── section-guide.md                  # Detailed section-by-section writing guide
-    ├── research-questions.md             # DSR research question formulation guide
-    └── checklist.md                      # Quality validation checklist
+    ├── research-questions.md             # DSR research question formulation guide + practical worksheet
+    ├── checklist.md                      # Quality validation checklist + reviewer-objection playbook
+    └── worked-examples.md                # Four fully worked DSRM examples, one per entry point
 ```
 
 ## What's Included
@@ -39,8 +40,11 @@ dsr-paper-writing/
 - Gregor & Hevner (2013) publication schema
 
 ### Research Questions Guide (`references/research-questions.md`)
-- Three ways to construct DSR research questions (problem-solving, gap-spotting, problematization)
-- Complete typology of DSR RQ genres with patterns
+- A practical 7-element worksheet (motivation → problem statement → RQ → approach → theory-in-use → activities → artifact) for constructing your own RQ from scratch
+- Three ways to construct DSR research questions (problem-solving, gap-spotting, problematization), each with a real named published example and quote
+- Complete typology of DSR RQ genres with patterns, including precise sub-genre frequency breakdowns (e.g., "how can we process?" vs. "how can we evaluate?")
+- RQ strategy by target publication venue (conference vs. journal vs. dissertation)
+- How RQs evolve during a project, illustrated with the source paper's own RQ split
 - RQ templates by artifact type (construct, model, method, instantiation)
 - Mapping RQs to Hevner's three DSR cycles
 - Real examples from published papers
@@ -52,6 +56,11 @@ dsr-paper-writing/
 - Structural completeness checklist
 - 12 common pitfalls to avoid
 - Evaluation method selection guide
+- Anticipating reviewer questions: DSR vs. action research, and justifying non-linear DSRM sequencing
+
+### Worked Examples (`references/worked-examples.md`)
+- Four condensed, structure-preserving walkthroughs of real published DSR studies, one per research entry point (problem-, objective-, design-and-development-, and client/context-centered), drawn from Peffers et al. (2007)'s own DSRM validation cases
+- Cross-case patterns: what stays constant across all four regardless of entry point
 
 ## Usage
 
