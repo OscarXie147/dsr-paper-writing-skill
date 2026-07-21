@@ -4,12 +4,15 @@ A comprehensive Agent Skill for writing Design Science Research (DSR) papers in 
 
 ## Overview
 
-This skill provides section-by-section writing guidance for DSR papers, synthesized from four foundational DSR publications:
+This skill provides section-by-section writing guidance for DSR papers, synthesized from foundational DSR publications:
 
 - **Peffers et al. (2007)** — DSRM six-step process model (*JMIS*)
 - **Hevner et al. (2004)** — Seven guidelines for DS research (*MISQ*)
 - **Gregor & Hevner (2013)** — Knowledge contribution framework (*MISQ*)
 - **Thuan et al. (2019)** — DSR research question typology (*CAIS*)
+- **Walls, Widmeyer & El Sawy (1992)** — Information System Design Theory (ISDT), the alternative structuring convention many published DSR papers use in place of explicit DSRM activity labels (*ISR*)
+
+The skill covers **two structuring conventions** side by side: the DSRM-activity-labeled convention (from Peffers et al.) and the ISDT convention (Kernel Theory / Metarequirements / Metadesign / Testable Hypotheses, from Walls et al.), since both appear regularly in published DSR papers and the right choice depends on target-venue house style, not on one being more rigorous than the other. See `section-guide.md` §6a and `worked-examples.md` Case 5.
 
 ## Structure
 
@@ -21,7 +24,7 @@ dsr-paper-writing/
     ├── section-guide.md                  # Detailed section-by-section writing guide
     ├── research-questions.md             # DSR research question formulation guide + practical worksheet
     ├── checklist.md                      # Quality validation checklist + reviewer-objection playbook
-    └── worked-examples.md                # Four fully worked DSRM examples, one per entry point
+    └── worked-examples.md                # Five fully worked examples: four DSRM entry points + one ISDT-structured journal case
 ```
 
 ## What's Included
@@ -34,6 +37,7 @@ dsr-paper-writing/
 
 ### Section Guide (`references/section-guide.md`)
 - Detailed instructions for all 12 paper sections (Title through References)
+- §6a: the ISDT-based structuring alternative (Walls et al. 1992) to DSRM-activity-labeled Methodology + Artifact Design
 - Templates and patterns from published DSR literature
 - Paragraph-level structure guidance for Introduction
 - Evaluation method selection guidance
@@ -60,7 +64,8 @@ dsr-paper-writing/
 
 ### Worked Examples (`references/worked-examples.md`)
 - Four condensed, structure-preserving walkthroughs of real published DSR studies, one per research entry point (problem-, objective-, design-and-development-, and client/context-centered), drawn from Peffers et al. (2007)'s own DSRM validation cases
-- Cross-case patterns: what stays constant across all four regardless of entry point
+- A fifth walkthrough (Xia, Shen, Fan & Wang 2024, *JMIS*) showing the ISDT convention end-to-end: single Kernel Theory/Metarequirements/Metadesign/Testable Hypotheses table, merged Demonstration+Evaluation, standalone Limitations section, and zero citations to Peffers et al. (2007)
+- Cross-case patterns: what stays constant across all five regardless of entry point or structuring convention
 
 ## Usage
 

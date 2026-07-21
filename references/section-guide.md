@@ -203,6 +203,35 @@ Describe the DSR process model adopted and justify methodological choices.
 
 ---
 
+## 6a. Alternative: ISDT-Based Structuring (Walls, Widmeyer & El Sawy 1992)
+
+### When this applies
+Many published DSR papers — particularly journal papers built around one strong kernel theory — do not write a standalone "Research Methodology" section describing the six DSRM activities at all. Instead they fold Methodology and Artifact Design (Section 7 below) into a single section organized around the **Information System Design Theory (ISDT)** components from Walls et al. (1992). This is not a deviation from DSR rigor; it is a parallel, equally legitimate convention. Peffers et al. (2007) may not be cited anywhere in such a paper.
+
+### The Four ISDT Components
+Present these as a single table early in the design section (this table often anchors the entire mid-paper structure):
+
+| Component | What it contains | Maps to DSRM |
+|---|---|---|
+| **1. Kernel Theory** | The theory (or theories) that governs the design and from which everything else is derived | Grounds Activity 2-3 |
+| **2. Metarequirements** | Design objectives inferred directly from the kernel theory — usually a numbered list (e.g., "the design should include four key elements suggested by kernel theory: (1)... (2)...") | Activity 2 (Objectives) |
+| **3. Metadesign** | The concrete design elements/components that satisfy each metarequirement, stated in the same order and numbering as the metarequirements so the mapping is traceable at a glance | Activity 3 (Design & Development) |
+| **4. Testable Hypotheses** | Hypotheses (H1, H2, ...) that the evaluation will test, each tied to one or more metarequirements/metadesign elements | Bridges into Activity 5 (Evaluation) |
+
+### Structure pattern
+1. **Kernel Theory subsection**: explain the theory's mechanism in enough depth that a reader unfamiliar with it can follow the design logic that follows. Do this even if the theory was already introduced narratively in the Literature Review — the ISDT subsection is a compressed, formal restatement, not a duplicate.
+2. **Metarequirements subsection**: state each requirement as "the design should [X] (metarequirement N)," explicitly traceable to a specific mechanism in the kernel theory.
+3. **Metadesign subsection**: for each metarequirement, state the concrete design choice that satisfies it, using matching numbering ("metadesign element N" answers "metarequirement N"). Follow with one dedicated subsection per design element for papers with several non-trivial components.
+4. **Testable Hypotheses subsection**: state H1...Hn, each evaluable independently; this becomes the organizing spine for the Evaluation/Experiments section that follows (see §9 below).
+
+### Writing Tips
+- The one-table overview (all four components in one table, e.g. "Table 1") is a strong convention in this tradition — write it before drafting the four subsections, then expand each row into prose.
+- Do not silently drop the DSRM's underlying logic just because you're not naming it: metarequirements still are Activity 2, metadesign still is Activity 3. If a reviewer trained on Peffers-style language asks "where is your objectives-of-a-solution section," you can point to Metarequirements.
+- If your target venue/advisor's recent papers use this convention (check 2-3 of them), prefer it over forcing explicit "DSRM Activity 1-6" labels into your headers — matching the target venue's house style reduces reviewer friction more than textbook fidelity does.
+- See `worked-examples.md` Case 5 for a full worked example of this convention end-to-end.
+
+---
+
 ## 7. Artifact Design & Development (DSRM Activities 2-3)
 
 ### Purpose
@@ -264,7 +293,7 @@ Show the artifact solving one or more instances of the problem.
 ### Writing Tips
 - "Demonstrate the use of the artifact to solve one or more instances of the problem" (Peffers et al. 2007)
 - The demonstration proves feasibility, not rigor — that comes in Evaluation
-- For some papers, Demonstration and Evaluation are combined into one section
+- **Merging with Evaluation is common, not exceptional**, particularly in quantitative/ML-artifact DSR papers where the same experimental run produces both a demonstration and its rigorous assessment. When merged, name the section something like "Experiments and Results" or "Demonstration and Evaluation" and organize it by hypothesis/proposition (see §6a Testable Hypotheses) or by experiment number (Experiment 1, 2, ...), each stating what it tests, how, and what it found — rather than keeping a separate "here the artifact is merely shown working" pass before the real evaluation.
 - Include concrete examples with real or realistic data
 
 ---
@@ -306,9 +335,10 @@ Rigorously assess how well the artifact supports a solution to the problem.
 
 ### Writing Tips
 - "Observe and measure how well the artifact supports a solution to the problem" (Peffers et al. 2007)
-- Compare objectives (Activity 2) to actual results
+- Compare objectives (Activity 2) to actual results — if using the ISDT convention (§6a), compare results to the stated Testable Hypotheses instead
 - "At the end of this activity, researchers can decide whether to iterate back to Activity 3 to improve the artifact or continue to communication" (Peffers et al. 2007)
 - Evaluation rigor is critical — Hevner Guideline 3 requires "rigorous demonstration via well-executed evaluation methods"
+- See the note in §8 above: if this section is merged with Demonstration into one "Experiments and Results" section, structure it by hypothesis/experiment rather than repeating a separate feasibility pass
 
 ---
 
@@ -350,6 +380,8 @@ Position the contribution type:
 - Limitations of the evaluation
 - Scope boundaries
 - Generalizability concerns
+
+**Standalone section option**: in journal-length DSR papers, Limitations is frequently pulled out as its own top-level section (placed between Discussion and Conclusion) rather than kept as a Discussion subsection, sometimes with its own named sub-limitations (e.g., "Limitations: Data Quality," "Limitations: Generalizability"). This is more common the longer and more empirical the paper is; short conference papers under tight page limits more often fold it into Discussion as shown above. Match whichever your target venue's recent papers do.
 
 ### Writing Tips
 - Explicitly address both knowledge and practical contributions

@@ -66,15 +66,15 @@ Use this checklist to validate a Design Science Research paper against establish
 - [ ] Title — descriptive, includes artifact/DSR indication
 - [ ] Abstract — covers problem, approach, artifact, evaluation, contribution
 - [ ] Keywords — includes "design science research" and artifact type
-- [ ] Introduction — problem, motivation, RQs, contributions, roadmap
+- [ ] Introduction — problem, motivation, RQs, contributions, roadmap (roadmap optional if RQs are explicitly numbered)
 - [ ] Literature Review — knowledge base grounding, kernel theories
-- [ ] Methodology — DSRM process description, method justification
-- [ ] Artifact Design & Development — objectives, architecture, components
-- [ ] Demonstration — artifact applied to problem instance(s)
-- [ ] Evaluation — rigorous assessment against objectives
-- [ ] Discussion — contributions, implications, limitations
+- [ ] Methodology — DSRM process description and method justification, OR an ISDT-based Kernel Theory/Metarequirements table if following that convention (see `section-guide.md` §6a)
+- [ ] Artifact Design & Development — objectives, architecture, components (often merged with Methodology under the ISDT convention)
+- [ ] Demonstration — artifact applied to problem instance(s) (often merged with Evaluation into one "Experiments and Results" section)
+- [ ] Evaluation — rigorous assessment against objectives/hypotheses
+- [ ] Discussion — contributions, implications, and (if not pulled into its own section) limitations
 - [ ] Conclusion — summary, future work
-- [ ] References — includes Hevner 2004, Peffers 2007, Gregor & Hevner 2013
+- [ ] References — includes Hevner 2004, Gregor & Hevner 2013, and either Peffers 2007 or Walls et al. 1992 depending on structuring convention
 
 ### Required Visual Elements
 - [ ] DSRM process model figure (adapted to the specific research)
@@ -97,7 +97,7 @@ Use this checklist to validate a Design Science Research paper against establish
 9. **Missing iteration** — DSR is iterative; document at least one design-evaluate iteration cycle
 10. **No practical implications** — DSR must address both academic and practical audiences
 11. **Undifferentiated contribution** — Clearly state whether the contribution is the artifact itself, design principles, or design theory
-12. **Missing roadmap paragraph** — Always include a paragraph outlining the paper's structure at the end of the Introduction
+12. **Missing roadmap paragraph** — Common convention; include it unless your target venue's recent papers routinely skip it in favor of explicit numbered RQs alone
 
 ---
 

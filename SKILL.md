@@ -10,11 +10,12 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.1'
+  version: '1.2'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
-    Hevner et al. (2004) MISQ; Gregor & Hevner (2013) MISQ
+    Hevner et al. (2004) MISQ; Gregor & Hevner (2013) MISQ;
+    Walls, Widmeyer & El Sawy (1992) ISR; Xia, Shen, Fan & Wang (2024) JMIS
 ---
 
 # Design Science Research Paper Writing Guide
@@ -48,10 +49,17 @@ A DSR paper typically follows this structure, mapping to the DSRM six activities
 | 7. Discussion | (Synthesis) | Interpret results, discuss contributions and limitations |
 | 8. Conclusion | Activity 6: Communication | Summarize contributions, future work |
 
+**This table is one convention, not the only one.** A substantial share of published DSR papers — especially journal papers organized around a strong kernel theory — structure the same six activities differently:
+- They ground Methodology + Artifact Design in **Walls, Widmeyer & El Sawy's (1992) ISDT** (Kernel Theory → Metarequirements → Metadesign → Testable Hypotheses) instead of naming DSRM activities in headers, and may never cite Peffers et al. (2007) at all.
+- They merge Demonstration and Evaluation into one **"Experiments and Results"** (or similarly named) section, organized by hypothesis/proposition rather than as two DSRM-labeled sections.
+- They pull **Limitations out as its own top-level section** between Discussion and Conclusion rather than a Discussion subsection.
+
+Both conventions are legitimate DSR; which one to follow should match your target venue's own recent publication pattern (check 2-3 recent papers from the target journal/conference, or from your advisor/committee, before committing to a structure). See `references/section-guide.md` §6a for the ISDT variant in detail, and `references/worked-examples.md` Case 5 for a full worked example.
+
 For detailed section-by-section writing instructions, load `references/section-guide.md`.
 For research question formulation guidance, load `references/research-questions.md`.
 For the evaluation checklist, load `references/checklist.md`.
-For four fully worked DSRM examples (one per research entry point, drawn from Peffers et al. 2007's own demonstration cases), load `references/worked-examples.md`.
+For five fully worked DSRM examples (four from Peffers et al. 2007's own demonstration cases, one ISDT-structured journal example), load `references/worked-examples.md`.
 
 ## Instructions
 
@@ -96,7 +104,8 @@ Load `references/checklist.md` to verify the paper meets all seven Hevner guidel
 - Emphasize utility, novelty, and rigor throughout
 
 ### Citation Patterns
-- Always cite the foundational DSR references: Hevner et al. (2004), Peffers et al. (2007), Gregor & Hevner (2013)
+- Always cite Hevner et al. (2004) and Gregor & Hevner (2013) — these appear in essentially all DSR papers regardless of structuring convention
+- Peffers et al. (2007) is near-universal but **not universal**: papers following the ISDT convention (see above) may instead ground the process in Hevner & Chatterjee (2010) plus Walls et al. (1992) and never cite Peffers at all. Check which your target venue favors rather than assuming Peffers is mandatory.
 - Cite kernel theories that inform artifact design
 - Reference Hevner's three-cycle view (relevance, design, rigor) when describing the methodology
 
@@ -107,8 +116,8 @@ Load `references/checklist.md` to verify the paper meets all seven Hevner guidel
 - Evaluation: "We evaluate the artifact by...", "The results demonstrate that...", "The artifact was assessed against..."
 
 ### Structural Conventions
-- Explicitly state the research question(s) at the end of the Introduction
-- Provide a "roadmap paragraph" at the end of the Introduction outlining the paper's structure
-- Use a visual figure for the DSRM process model adapted to the specific research
+- Explicitly state the research question(s) at the end of the Introduction — this is the most consistent convention across both structuring traditions
+- Provide a "roadmap paragraph" at the end of the Introduction outlining the paper's structure — common but not universal; some published papers rely on explicit numbered RQs instead and skip the roadmap sentence
+- Use a visual figure for the DSRM process model adapted to the specific research (if following the DSRM-labeled convention); ISDT-convention papers instead use a table (Kernel Theory / Metarequirements / Metadesign / Testable Hypotheses) in place of a process figure
 - Include tables summarizing design requirements, evaluation criteria, and results
 - End each major section with a transition to the next

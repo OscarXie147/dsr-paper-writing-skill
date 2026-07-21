@@ -1,6 +1,8 @@
-# Four Worked DSRM Examples (from Peffers et al. 2007)
+# Five Worked DSR Examples
 
-Peffers, Tuunanen, Rothenberger, & Chatterjee (2007) validated the DSRM by retroactively applying it to four already-published IS studies, one per research entry point. These are condensed, structure-preserving summaries — use them as models for how much detail to put in each activity, and how to phrase the transition from one activity to the next. Short quotations are marked; everything else is paraphrased.
+Cases 1-4 are from Peffers, Tuunanen, Rothenberger, & Chatterjee (2007), who validated the DSRM by retroactively applying it to four already-published IS studies, one per research entry point. These are condensed, structure-preserving summaries — use them as models for how much detail to put in each activity, and how to phrase the transition from one activity to the next. Short quotations are marked; everything else is paraphrased.
+
+Case 5 is a more recent journal example that never uses DSRM activity labels at all — it follows the ISDT convention described in `section-guide.md` §6a. Read it alongside Cases 1-4 to see how the *same* six activities can be communicated through a structurally different, equally rigorous convention.
 
 Use this file when you're stuck on "how much should I actually write for Activity X" — see how little text a well-executed real paper spent on some activities (e.g., Demonstration) and how much it spent on others (e.g., Design and Development).
 
@@ -78,9 +80,31 @@ Use this file when you're stuck on "how much should I actually write for Activit
 
 ---
 
-## Cross-Case Pattern: What Stays Constant Regardless of Entry Point
+## Case 5: Schema Theory-Guided Knowledge-Aware Learning Framework — ISDT-Structured Journal Example
 
-Across all four cases, three things hold regardless of where the research started:
-1. **The six activities are always present in the final paper**, even when the original research didn't use DSRM language — Peffers et al. retrofitted the DSRM onto papers that used ad hoc justifications for their validity, and it fit cleanly in all four cases.
-2. **Design & Development is always the longest section.** Across all four cases, the researchers spent the most space explaining *design decisions and their theoretical grounding* — this validates the section-guide's advice to allocate ~30-40% of the paper to Artifact Design & Development.
-3. **Evaluation always compares back to the stated Objectives from Activity 2**, not to some generic notion of "success." If you cannot draw a line from your Evaluation results back to a specific objective stated earlier in the paper, the evaluation is under-specified.
+**Source**: Xia, Shen, Fan, & Wang (2024), "Knowledge-Aware Learning Framework Based on Schema Theory to Complement Large Learning Models," *Journal of Management Information Systems*, 41(3).
+
+**Entry point**: Objective-centered in spirit — the researchers had a clear theoretical target (make AI knowledge-processing cognitively plausible) before any specific artifact design existed. But the paper never names an "entry point" or cites Peffers et al. (2007) anywhere; it cites Hevner & Chatterjee (2010), Hevner et al. (2004), Gregor & Hevner (2013), and **Walls, Widmeyer & El Sawy (1992)** for the ISDT framework instead.
+
+- **Problem Identification & Motivation** (Introduction): AI lacks the commonsense knowledge humans use during learning; existing "knowledge-aware models" either bolt knowledge on as static word embeddings (losing contextual specificity) or use graph convolution networks without a principled way to select which knowledge is relevant. Three explicit, numbered RQs close the Introduction — no separate roadmap paragraph follows them.
+- **Objectives of the Solution / Design & Development, communicated via ISDT** (own section, "Schema Theory Guided Knowledge-Aware Learning Framework"): a single Table 1 lays out all four ISDT components at once:
+  - *Kernel Theory*: Schema Theory (cognitive science) — human learning proceeds through knowledge acquisition, representation, activation, and utilization.
+  - *Metarequirements*: four numbered requirements derived directly from the theory (a large knowledge base; organizing knowledge into structural schemata; a schema-activation mechanism; a learning model integrating activated schema with task information).
+  - *Metadesign*: four matching numbered design elements (ConceptNet as the knowledge base; knowledge triples reorganized into schema structures; a TF-IDF-inspired relevance-scoring activation mechanism; a bi-LSTM + GCN model for integration) — each subsection that follows expands exactly one metadesign element.
+  - *Testable Hypotheses*: H1-H4, each mapped to a specific planned experiment.
+- **Demonstration + Evaluation, merged**: one section, "Experiments and Results," containing five numbered experiments (effectiveness vs. baselines; learning efficiency under reduced training data; robustness to noisy/incomplete knowledge; ablation of design components; finer-grained knowledge-type analysis) — no separate "Demonstration" section exists at all. Each experiment states which hypothesis it tests, the method, and the result, then moves to the next.
+- **Discussion**: four Implications subsections (for cognitively plausible AI research, for cognitive science, for design science/technical IS research, for practice) — explicitly loop back and answer RQ1-RQ3 one at a time by name before the Implications subsections begin.
+- **Limitations**: pulled out as its own top-level section, positioned between Discussion and Conclusions, with three named sub-limitations (knowledge-base quality, dynamic nature of knowledge, impact of knowledge types across domains) — not folded into Discussion.
+- **Communication**: Conclusions section restates problem, approach, and contributions in five sentences; no new information introduced.
+
+**Takeaway for your own paper**: this paper proves the ISDT convention (§6a) is not a shortcut or a lesser rigor — it hits every one of Hevner's seven guidelines just as thoroughly as the four Peffers cases above, it just never spells out "Activity 1," "Activity 2," etc. in a header. If your target venue's recent papers look like this one (single kernel-theory-anchored design table, merged Experiments-and-Results, standalone Limitations), match that instead of forcing DSRM-labeled headers for their own sake.
+
+---
+
+## Cross-Case Pattern: What Stays Constant Regardless of Entry Point or Convention
+
+Across all five cases, four things hold regardless of where the research started or which structuring convention it used:
+1. **The six activities are always present in the final paper**, even when the paper doesn't use DSRM language at all (Case 5) or the original research didn't use it (Cases 1-4 as retrofitted by Peffers et al.).
+2. **Design & Development is always the longest section.** Across all five cases, the researchers spent the most space explaining *design decisions and their theoretical grounding* — this validates the section-guide's advice to allocate ~30-40% of the paper to Artifact Design & Development, whichever convention names it.
+3. **Evaluation always compares back to stated Objectives/Metarequirements/Hypotheses from earlier in the paper**, not to some generic notion of "success." If you cannot draw a line from your Evaluation results back to a specific requirement or hypothesis stated earlier, the evaluation is under-specified.
+4. **Which convention to use is a venue-matching decision, not a rigor decision.** Cases 1-4 show DSRM-labeled structuring works across four different entry points; Case 5 shows the ISDT convention (§6a) achieves the same rigor while reading like a "normal" theory-driven empirical IS paper. Check 2-3 recent papers from your target venue before choosing.
