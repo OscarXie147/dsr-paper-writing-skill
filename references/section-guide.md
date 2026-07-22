@@ -158,6 +158,8 @@ In addition to the standard Hevner et al. (2004) / Gregor & Hevner (2013) / Peff
 
 A typical framing sentence: "Overall, in this computational design research (Rai 2017, [your AI-pathways citation]), on the basis of [your kernel theory], we propose a theory-guided design of a novel [method type] named [ARTIFACT] with [N] main modules."
 
+**This citation convention is recent, not mandatory.** Abbasi et al. (2024) postdates most published AI-artifact DSR papers — e.g., Chen, Huang, Xiao, Zhang, & Zhao (2023, *ISR*), a deep-learning/attention-mechanism artifact for review-based sales prediction, cites only the standard Hevner et al. (2004) and Gregor & Hevner (2013) pairing ("As this study falls in the design science paradigm... a sound design rationale... is important for establishing a design science contribution") with no "computational design research" framing at all (see `worked-examples.md` Case 7). The Hevner/Gregor & Hevner pairing alone is always a safe, sufficient citation base for an AI-artifact DSR paper; add Rai (2017) and Abbasi et al. (2024) as a bonus signal of engagement with the most current methodological conversation, particularly if writing for a 2025+ submission — don't treat their absence in your own paper (or in older papers you're modeling yours on) as a rigor gap.
+
 ### Why this framing matters for your Evaluation and Design sections, not just your Introduction
 Abbasi et al. (2024) argue that theory-guided abstraction "is the key to ensuring a healthy shelf life of IS design research papers in the high-velocity era of AI" — i.e., a specific architecture (this year's GNN variant, next year's transformer variant) will look dated within a few years, but a design grounded in a durable theoretical rationale (why the mechanism should work, not just that it did) remains a valid contribution regardless of which technical implementation eventually supersedes it. Practical implications:
 - Do not let the Artifact Design section be *only* an architecture description — every module should trace back to a **named theory** (see §6a's Kernel Theory component), not just to "we found this worked better in preliminary experiments."
@@ -250,6 +252,9 @@ Present these as a single table early in the design section (this table often an
 - If your target venue/advisor's recent papers use this convention (check 2-3 of them), prefer it over forcing explicit "DSRM Activity 1-6" labels into your headers — matching the target venue's house style reduces reviewer friction more than textbook fidelity does.
 - See `worked-examples.md` Case 5 for a full worked example of this convention end-to-end.
 
+### Variant: One Framework, Multiple Theories (Instead of a Single Kernel Theory)
+"Kernel Theory" does not have to mean *one* theory governing every requirement. Some papers instead build an overarching conceptual framework of their own (not itself a cited prior theory) and ground each individual design element in a *different* prior theory selected specifically for that element — e.g., Chen et al. (2023, *ISR*) organize four design components under a self-authored "process-granularity framework," but derive each component from a distinct theory (dual-process theory for one, the elaboration likelihood model for another, and so on), with a requirements table that has no separate "Metarequirements/Metadesign" column labels at all — just Indicator → Theoretical rationale → Challenge → Proposed solution (see `worked-examples.md` Case 7). Both patterns satisfy Hevner Guideline 5 (research rigor via proper theory use); pick whichever matches how many distinct theoretical mechanisms your design actually draws on — don't force a single kernel theory to cover requirements it doesn't really explain, and don't build an elaborate four-column Metarequirements/Metadesign table if a simpler three-column requirements table communicates the same traceability.
+
 ---
 
 ## 7. Artifact Design & Development (DSRM Activities 2-3)
@@ -264,7 +269,7 @@ Present the artifact's objectives, architecture, components, and design rational
 - Objectives can be quantitative or qualitative
 - "The objectives should be inferred rationally from the problem specification" (Peffers et al. 2007)
 - List as numbered design requirements or objectives
-- Example: Present a table of design requirements (DRs) derived from the problem analysis
+- Example: Present a table of design requirements (DRs) derived from the problem analysis — for whether this table should come before or after your prose argument, see `visual-elements.md` Part 1, Type B
 
 **Optional "Novelty" column technique**: for computational/AI artifacts especially, a strong requirements table goes beyond Requirement → Solution and adds a third column that honestly labels each solution's novelty — e.g., "An application of GNN to this context (no noteworthy novelty)" for a standard-engineering choice versus "we propose a graph robustness loss and a graph contrastive loss, extending prior GSL research" for a genuinely new contribution (Liu et al. 2025, *ISR*). This preempts reviewers asking "which of these seven design choices is actually your contribution?" — a question DSR papers with all-technical requirements tables often cannot answer cleanly. Not every row needs to be novel; papers that honestly flag some rows as non-novel read as more credible, not less, on the rows that are.
 
@@ -272,7 +277,7 @@ Present the artifact's objectives, architecture, components, and design rational
 - Describe the artifact's overall architecture
 - Present key design decisions and their theoretical justification
 - Show how kernel theories informed the design
-- Include visual representations: architecture diagrams, process flows, component models
+- Include visual representations: architecture diagrams, process flows, component models — for what kind of diagram goes where, and how to style it, see `visual-elements.md` Part 2 (types 1-3: theory→artifact framework diagrams, overall architecture diagrams, module-level diagrams)
 
 #### 7.3 Artifact Components
 - Detail each component of the artifact
@@ -350,7 +355,7 @@ Rigorously assess how well the artifact supports a solution to the problem.
 
 #### 9.3 Evaluation Results
 - Present results against each design objective/requirement
-- Use tables to map requirements to evaluation outcomes
+- Use tables to map requirements to evaluation outcomes — these are numeric comparison tables (`visual-elements.md` Part 1, Type A): let the table carry the numbers and use surrounding prose only to interpret the pattern, not restate each cell
 - Include quantitative metrics where applicable
 - Include qualitative feedback where applicable
 
@@ -359,9 +364,10 @@ Rigorously assess how well the artifact supports a solution to the problem.
 
 #### 9.5 Additional Rigor for Computational/Predictive Artifacts
 If your artifact is an algorithm, model, or predictive system evaluated by quantitative performance metrics (accuracy, error rates, etc.), reviewers at top IS journals expect more than a single-run comparison table. Standard techniques worth adopting:
-- **Repeat runs, report variability**: for any stochastic method (most deep-learning artifacts), repeat each experiment multiple times with different random seeds (e.g., 10 runs) and report mean and standard deviation, not a single point estimate — a benchmark that "wins" by a margin smaller than its own run-to-run variance is not a convincing result.
-- **Statistical significance testing**: don't rely on the raw metric gap alone to claim superiority over benchmarks — use an appropriate significance test for the comparison type (e.g., the Diebold-Mariano test for forecasting-accuracy comparisons; a paired t-test or Wilcoxon signed-rank test for other paired comparisons), and apply a multiple-comparison correction (e.g., Bonferroni) when testing against several benchmarks at once (Liu et al. 2025, *ISR*).
-- **Ablation experiments mapped one-to-one to design components**: structure separate experiments so each isolates exactly one design decision — e.g., "Experiment 2: swap our component for N alternative strategies," "Experiment 3: remove positive/negative relation modeling," "Experiment 4: remove the asynchronous-relation module" — so that each experiment's result functions as direct evidence for (or against) one specific claim in your Design Rationales/requirements table (§7.1), not just overall performance. This is the quantitative-artifact equivalent of testing each Testable Hypothesis (§6a) individually.
+- **Repeat runs, report variability**: whatever the source of randomness in your evaluation, don't report a single point estimate. Two established ways to do this, pick whichever fits your artifact: (a) for stochastic training (most deep-learning artifacts), repeat each experiment multiple times with different random seeds (e.g., 10 runs) and report mean and standard deviation (Liu et al. 2025, *ISR*); (b) repeated cross-validation — e.g., five independent runs of 10-fold cross-validation, yielding 50 estimates per setting (Chen et al. 2023, *ISR*) — works even for methods without seed-sensitive stochastic training. Either way, a benchmark that "wins" by a margin smaller than its own run-to-run variance is not a convincing result.
+- **Statistical significance testing**: don't rely on the raw metric gap alone to claim superiority over benchmarks — use an appropriate test for your comparison structure and report the significance level explicitly. Examples actually used in published DSR papers: the Diebold-Mariano test for forecasting-accuracy comparisons with Bonferroni correction across multiple benchmarks (Liu et al. 2025, *ISR*); Tukey-Kramer post-hoc pairwise comparison after an omnibus test, reporting the result at a stated significance level (e.g., "statistically significant at the 0.001 level") (Chen et al. 2023, *ISR*); a paired t-test or Wilcoxon signed-rank test for simpler paired comparisons. Which specific test is standard varies by subfield — check what comparable recent papers in your target venue use rather than defaulting to one by habit.
+- **Ablation experiments mapped one-to-one to design components**: structure separate experiments (or a single subsection explicitly named "Ablation Analysis") so each isolates exactly one design decision — e.g., "Experiment 2: swap our component for N alternative strategies" (Liu et al. 2025) or "remove each of its four core mechanisms one at a time, yielding four variants" (Chen et al. 2023) — so that each result functions as direct evidence for (or against) one specific claim in your Design Rationales/requirements table (§7.1), not just overall performance. This is the quantitative-artifact equivalent of testing each Testable Hypothesis (§6a) individually.
+- **Add an interpretability/exploratory-analysis subsection tying model behavior back to the theory.** Beyond the raw accuracy comparison, both computational-DSR examples in `worked-examples.md` (Cases 6-7) add a distinct subsection — named "Explanatory Analyses" or "Exploratory Analysis" — that visualizes what the model actually learned (attention weights, learned graph structure, embedding projections) and checks whether that learned behavior matches what the grounding theory predicted (e.g., "did the timeliness-attention mechanism actually learn to weight recent reviews higher, as the dual-process theory implies it should?"). This is a distinct, recurring convention for computational-DSR papers, not just a stylistic flourish — it is what lets you claim the theory did real explanatory work rather than just motivating the architecture on paper, and top-journal reviewers of AI-artifact DSR papers increasingly expect it alongside the pure accuracy tables. For what these visualizations typically look like (plain scatter/heatmap style, functional two-color coding), see `visual-elements.md` Part 2, Type 6.
 - **Sensitivity analysis on key hyperparameters**: at minimum mention (even if detail is pushed to an appendix) that you checked robustness to the hyperparameters most central to your method's novel mechanism, not just standard training hyperparameters.
 
 ### Writing Tips
@@ -407,6 +413,7 @@ Position the contribution type:
 - How can practitioners use the artifact?
 - What practical value does it provide?
 - DSR should always address practical relevance (Hevner Guideline 2)
+- Consider a concrete illustrative diagram using real, recognizable products/entities (not abstract "Node A/Node B" placeholders) to make an abstract downstream benefit intuitive for a practitioner reader — see `visual-elements.md` Part 2, Type 4
 
 **Quantifying business value (for performance-improvement artifacts)**: when your artifact's benefit is an improvement in a measurable performance metric (forecast accuracy, error reduction, processing time, etc.), translating that improvement into an estimated monetary value is far more persuasive to both reviewers and practitioners than reporting the metric improvement alone. Pattern: (1) define a cost/value function that converts prediction error (or the relevant metric) into a currency amount — e.g., under-prediction incurs lost-profit opportunity cost, over-prediction incurs excess inventory/logistics cost; (2) compute the total value difference between your artifact and the best benchmark on your actual test data; (3) extrapolate to 2-4 realistic deployment scenarios of increasing scale (e.g., current test scope → full year → all products → all locations) to show the practical magnitude (Liu et al. 2025, *ISR*, estimated over RMB 250 million in annual value versus their best benchmark at full-deployment scale). State your extrapolation assumptions explicitly (e.g., "we do not account for heterogeneity across time periods, products, or locations") so the estimate reads as a disciplined lower/order-of-magnitude bound, not an inflated marketing claim.
 
@@ -448,17 +455,20 @@ Communicate the problem, artifact, utility, novelty, design rigor, and effective
 
 ---
 
-## 11a. Alternative: Compressed Structure (No Standalone "Discussion" or "Conclusion")
+## 11a. Alternative: Compressed Structure (No Standalone "Discussion," or No Standalone "Conclusion")
 
 ### When this applies
-Some published top-journal DSR papers — again, particularly computational/AI-artifact ones (§5a) — go further than pulling Limitations into its own section (§10.5): they drop the "Discussion" and "Conclusion" headers entirely. Liu et al. (2025, *ISR*) structures its back half as just two sections: **"Contributions and Managerial Implications"** (merging §10.2 Contributions and §10.4 Implications for Practice into one section, with Implications for Research folded into the Contributions prose) followed directly by **"Limitations and Future Research Directions"** — then straight to Acknowledgments and References. There is no section titled "Discussion" and no section titled "Conclusion" anywhere in the paper.
+Some published top-journal DSR papers — again, particularly computational/AI-artifact ones (§5a) — go further than pulling Limitations into its own section (§10.5): they drop "Discussion" and/or "Conclusion" as headers. This compression takes more than one form in practice, so treat the pattern (fewer, differently-scoped back-half sections) as the convention, not any one exact section-name combination:
+- **Two sections, no "Conclusion" at all**: Liu et al. (2025, *ISR*) structures its back half as just **"Contributions and Managerial Implications"** (merging §10.2 Contributions and §10.4 Implications for Practice, with Implications for Research folded into the Contributions prose) followed directly by **"Limitations and Future Research Directions"** — then straight to Acknowledgments and References. No section anywhere is titled "Discussion" or "Conclusion."
+- **Two sections, Limitations folded into "Conclusion" instead of pulled out**: Chen et al. (2023, *ISR*) uses **"Contributions and Implications"** (same merge as above) followed by a section literally titled **"Conclusion"** that contains both the closing summary paragraph *and* the limitations/future-work discussion, with no separate "Limitations" heading at all (see `worked-examples.md` Case 7). Here "Conclusion" survives as a label, but it absorbs what §10.5 treats as a separable Limitations section.
 
 ### Why this is still fully rigorous
-Every element this guide's §10-§11 calls for is still present — contributions are positioned using Gregor & Hevner's (2013) framework, practical implications are addressed in depth (including the quantified economic value analysis, §10.4), and limitations plus future work close the paper — they are simply distributed across two differently-named, differently-scoped sections rather than four (Discussion → 10.1-10.5 → Conclusion). The Abstract does the job a Conclusion section would otherwise do (restating problem, artifact, evaluation, and contribution in one paragraph), which is one reason this compression works: nothing is lost, it's just not repeated a second time at the end.
+Every element this guide's §10-§11 calls for is still present in both variants — contributions are positioned using Gregor & Hevner's (2013) framework, practical implications are addressed in depth, and limitations plus future work close the paper — they are simply distributed across two differently-named, differently-scoped sections rather than four (Discussion → 10.1-10.5 → Conclusion). The Abstract does much of the job a fuller Conclusion section would otherwise do (restating problem, artifact, evaluation, and contribution in one paragraph), which is one reason this compression works: nothing is lost, it's just not repeated a second time at the end.
 
 ### Writing Tips
-- If you use this compressed structure, make sure your Abstract is doing real summarizing work (see §2) — it is now the *only* place a skimming reader gets the full problem→artifact→contribution arc restated concisely.
+- If you use either compressed variant, make sure your Abstract is doing real summarizing work (see §2) — it is now the *only* place (or one of very few places) a skimming reader gets the full problem→artifact→contribution arc restated concisely.
 - This convention pairs naturally with the ISDT convention (§6a) and the merged Demonstration+Evaluation convention (§8-§9): the more a paper leans on ISDT/experiment-numbered structuring throughout, the more likely its back half is also compressed this way. Check your target venue's recent papers for the pattern as a set, not section-by-section.
+- Which of the two variants to use (or whether to keep the full four-section Discussion+Conclusion structure) is a venue-matching decision, not a rigor decision — check what your target venue's own recent papers do rather than picking a variant because it looks more modern.
 - Do not compress the structure just to save space if your target venue's recent papers don't do this — under-differentiating Discussion from Conclusion in a venue that expects both is more often read as sloppy than efficient.
 
 ---
@@ -482,8 +492,9 @@ Every element this guide's §10-§11 calls for is still present — contribution
 - Rai, A. (2017). Editor's comments: Diversity of design science research. MIS Quarterly, 41(1), iii-xviii.
 - Abbasi, A., Parsons, J., Pant, G., Sheng, O. R. L., & Sarker, S. (2024). Pathways for design research on artificial intelligence. Information Systems Research, 35(2), 441-459.
 
-### Recent Worked Example Cited Throughout This Guide
+### Recent Worked Examples Cited Throughout This Guide
 - Liu, J., Wang, G., Zhao, H., Lu, M., Huang, L., & Chen, G. (2025). Beyond complements and substitutes: A graph neural network approach for collaborative retail sales forecasting. Information Systems Research (Articles in Advance). https://doi.org/10.1287/isre.2023.0773
+- Chen, G., Huang, L., Xiao, S., Zhang, C., & Zhao, H. (2023). Attending to customer attention: A novel deep learning method for leveraging multimodal online reviews to enhance sales prediction. Information Systems Research (Articles in Advance). https://doi.org/10.1287/isre.2021.0292
 
 ---
 

@@ -77,10 +77,12 @@ Use this checklist to validate a Design Science Research paper against establish
 - [ ] References — includes Hevner 2004, Gregor & Hevner 2013, and either Peffers 2007 or Walls et al. 1992 depending on structuring convention
 
 ### Required Visual Elements
-- [ ] DSRM process model figure (adapted to the specific research)
+- [ ] DSRM process model figure (adapted to the specific research), OR a theory→requirement→artifact framework figure if using the ISDT convention (§6a)
 - [ ] Artifact architecture/design diagram
 - [ ] Evaluation results table (objectives vs. outcomes)
 - [ ] Optional: knowledge contribution positioning matrix
+
+See `visual-elements.md` for the full breakdown of which figure/table type belongs in which section, and the style conventions (color usage, captioning, diagram vs. chart aesthetics) real published papers actually follow — table and figure choices are graded here on whether they follow that logic, not just on whether a table/figure is present.
 
 ---
 
