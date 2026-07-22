@@ -10,12 +10,13 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.2'
+  version: '1.3'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
     Hevner et al. (2004) MISQ; Gregor & Hevner (2013) MISQ;
-    Walls, Widmeyer & El Sawy (1992) ISR; Xia, Shen, Fan & Wang (2024) JMIS
+    Walls, Widmeyer & El Sawy (1992) ISR; Xia, Shen, Fan & Wang (2024) JMIS;
+    Rai (2017) MISQ; Abbasi et al. (2024) ISR; Liu et al. (2025) ISR
 ---
 
 # Design Science Research Paper Writing Guide
@@ -53,13 +54,16 @@ A DSR paper typically follows this structure, mapping to the DSRM six activities
 - They ground Methodology + Artifact Design in **Walls, Widmeyer & El Sawy's (1992) ISDT** (Kernel Theory → Metarequirements → Metadesign → Testable Hypotheses) instead of naming DSRM activities in headers, and may never cite Peffers et al. (2007) at all.
 - They merge Demonstration and Evaluation into one **"Experiments and Results"** (or similarly named) section, organized by hypothesis/proposition rather than as two DSRM-labeled sections.
 - They pull **Limitations out as its own top-level section** between Discussion and Conclusion rather than a Discussion subsection.
+- Some go further and **drop "Discussion" and "Conclusion" as section titles entirely**, compressing the back half of the paper into just "Contributions and Managerial Implications" followed by "Limitations and Future Research Directions" — see `references/section-guide.md` §11a.
 
 Both conventions are legitimate DSR; which one to follow should match your target venue's own recent publication pattern (check 2-3 recent papers from the target journal/conference, or from your advisor/committee, before committing to a structure). See `references/section-guide.md` §6a for the ISDT variant in detail, and `references/worked-examples.md` Case 5 for a full worked example.
+
+**If your artifact is AI/ML-based** (an algorithm or learning system, not just a system that happens to call an ML library), see `references/section-guide.md` §5a on the "computational design research" framing (Rai 2017; Abbasi et al. 2024) — it changes what citations, requirements-table conventions, and evaluation rigor reviewers expect.
 
 For detailed section-by-section writing instructions, load `references/section-guide.md`.
 For research question formulation guidance, load `references/research-questions.md`.
 For the evaluation checklist, load `references/checklist.md`.
-For five fully worked DSRM examples (four from Peffers et al. 2007's own demonstration cases, one ISDT-structured journal example), load `references/worked-examples.md`.
+For six fully worked DSRM examples (four from Peffers et al. 2007's own demonstration cases, one ISDT-structured journal example, one AI/computational-DSR journal example), load `references/worked-examples.md`.
 
 ## Instructions
 

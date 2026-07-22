@@ -98,6 +98,8 @@ Use this checklist to validate a Design Science Research paper against establish
 10. **No practical implications** — DSR must address both academic and practical audiences
 11. **Undifferentiated contribution** — Clearly state whether the contribution is the artifact itself, design principles, or design theory
 12. **Missing roadmap paragraph** — Common convention; include it unless your target venue's recent papers routinely skip it in favor of explicit numbered RQs alone
+13. **No statistical rigor for quantitative/computational artifacts** — A single-run performance table with no variance measure and no significance test invites the objection "this margin could be noise." If your artifact is evaluated by a quantitative metric, repeat stochastic experiments across multiple seeds (report mean/SD) and run an appropriate significance test with multiple-comparison correction when comparing against several benchmarks (see `section-guide.md` §9.5)
+14. **All-technical requirements table with no novelty differentiation** — If every row of your requirements-to-solution table reads as equally "novel," reviewers of computational/AI-artifact DSR papers will suspect none of it actually is. Explicitly flag which design decisions are genuinely novel vs. standard engineering (see `section-guide.md` §7.1's Novelty-column technique)
 
 ---
 
@@ -115,6 +117,8 @@ Use this checklist to validate a Design Science Research paper against establish
 | Low (acceptable for conference) | Informed argument, Scenarios, Illustrative example |
 | Medium (acceptable for journal) | Case study, Expert evaluation, Field study |
 | High (preferred for top journals) | Controlled experiment, Simulation, Multi-case field study |
+
+**For computational/ML artifacts specifically** (see `section-guide.md` §5a and §9.5): multi-seed repetition with mean/SD reporting, pairwise statistical significance testing with multiple-comparison correction, and component-level ablation experiments (one experiment per design decision) are effectively the baseline expectation at top IS journals, not an optional "high rigor" add-on — treat them as required rather than aspirational for this artifact type.
 
 ---
 

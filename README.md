@@ -11,8 +11,9 @@ This skill provides section-by-section writing guidance for DSR papers, synthesi
 - **Gregor & Hevner (2013)** — Knowledge contribution framework (*MISQ*)
 - **Thuan et al. (2019)** — DSR research question typology (*CAIS*)
 - **Walls, Widmeyer & El Sawy (1992)** — Information System Design Theory (ISDT), the alternative structuring convention many published DSR papers use in place of explicit DSRM activity labels (*ISR*)
+- **Rai (2017)** and **Abbasi et al. (2024)** — the "computational design research" framing and citation convention for AI/ML-artifact DSR papers (*MISQ* / *ISR*)
 
-The skill covers **two structuring conventions** side by side: the DSRM-activity-labeled convention (from Peffers et al.) and the ISDT convention (Kernel Theory / Metarequirements / Metadesign / Testable Hypotheses, from Walls et al.), since both appear regularly in published DSR papers and the right choice depends on target-venue house style, not on one being more rigorous than the other. See `section-guide.md` §6a and `worked-examples.md` Case 5.
+The skill covers **three structuring conventions** side by side: the DSRM-activity-labeled convention (from Peffers et al.), the ISDT convention (Kernel Theory / Metarequirements / Metadesign / Testable Hypotheses, from Walls et al.), and a compressed back-half structure (no standalone Discussion or Conclusion section) common in computational/AI-artifact DSR papers — since all three appear regularly in published DSR papers and the right choice depends on target-venue house style, not on one being more rigorous than the other. See `section-guide.md` §6a, §5a, §11a, and `worked-examples.md` Cases 5-6.
 
 ## Structure
 
@@ -24,7 +25,7 @@ dsr-paper-writing/
     ├── section-guide.md                  # Detailed section-by-section writing guide
     ├── research-questions.md             # DSR research question formulation guide + practical worksheet
     ├── checklist.md                      # Quality validation checklist + reviewer-objection playbook
-    └── worked-examples.md                # Five fully worked examples: four DSRM entry points + one ISDT-structured journal case
+    └── worked-examples.md                # Six fully worked examples: four DSRM entry points + one ISDT-structured case + one AI/computational-DSR case
 ```
 
 ## What's Included
@@ -37,7 +38,11 @@ dsr-paper-writing/
 
 ### Section Guide (`references/section-guide.md`)
 - Detailed instructions for all 12 paper sections (Title through References)
+- §5a: the "computational design research" framing (Rai 2017; Abbasi et al. 2024) for AI/ML-artifact DSR papers, and what it changes about citations, requirements tables, and evaluation rigor
 - §6a: the ISDT-based structuring alternative (Walls et al. 1992) to DSRM-activity-labeled Methodology + Artifact Design
+- §9.5: additional evaluation rigor for computational/predictive artifacts (multi-seed reporting, significance testing, component-level ablation)
+- §11a: the compressed back-half structure (no standalone Discussion or Conclusion) used by some computational-DSR journal papers
+- Requirements-table "Novelty" column technique; naming design principles memorably; quantifying business/economic value; the methodological "transfer table" technique
 - Templates and patterns from published DSR literature
 - Paragraph-level structure guidance for Introduction
 - Evaluation method selection guidance
@@ -58,14 +63,15 @@ dsr-paper-writing/
 - DSRM process completeness check
 - Knowledge contribution assessment (Gregor & Hevner 2013)
 - Structural completeness checklist
-- 12 common pitfalls to avoid
-- Evaluation method selection guide
+- 14 common pitfalls to avoid, including statistical-rigor gaps and undifferentiated requirements tables in computational/AI-artifact papers
+- Evaluation method selection guide, with a computational/ML-artifact rigor baseline (multi-seed reporting, significance testing, ablation)
 - Anticipating reviewer questions: DSR vs. action research, and justifying non-linear DSRM sequencing
 
 ### Worked Examples (`references/worked-examples.md`)
 - Four condensed, structure-preserving walkthroughs of real published DSR studies, one per research entry point (problem-, objective-, design-and-development-, and client/context-centered), drawn from Peffers et al. (2007)'s own DSRM validation cases
 - A fifth walkthrough (Xia, Shen, Fan & Wang 2024, *JMIS*) showing the ISDT convention end-to-end: single Kernel Theory/Metarequirements/Metadesign/Testable Hypotheses table, merged Demonstration+Evaluation, standalone Limitations section, and zero citations to Peffers et al. (2007)
-- Cross-case patterns: what stays constant across all five regardless of entry point or structuring convention
+- A sixth walkthrough (Liu et al. 2025, *ISR*) showing a computational-DSR AI/ML artifact that combines the ISDT convention, the compressed back-half structure, and genre-specific rigor techniques (Novelty-tagged requirements table, named design principles, statistical significance testing, quantified economic value, a methodological transfer table) all at once
+- Cross-case patterns: what stays constant across all six regardless of entry point or structuring convention, including that conventions stack rather than compete
 
 ## Usage
 
