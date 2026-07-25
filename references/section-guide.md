@@ -298,6 +298,8 @@ Present the artifact's objectives, architecture, components, and design rational
 - Trace each design decision back to requirements or theory
 - "Conceptually, a design research artifact can be any designed object in which a research contribution is embedded in the design" (Peffers et al. 2007)
 
+**Common mistake: narrating your research process instead of an idealized derivation.** A "problem → solution" narrative ("However, we encounter challenge Z... to tackle this, we design W...") is a good technique *within* Section 7 — it reads as a derivation rather than a flat list, and Liu et al. (2025, *ISR*) uses it throughout. But every "problem" it names must be a **theoretical, mathematical, or literature-documented limitation of an existing approach** — never your own empirical trial-and-error. Allowed: "conventional GCN, with its nature of low-pass filter [cite], can effectively explore positive relations but not negative ones" (a cited structural limitation of a prior method). Not allowed: "our first attempt at X underperformed in pilot testing, so we redesigned it as Y" (a research-diary account of your own process). None of Chen et al. (2023), Liu et al. (2025), or Xia et al. (2024) — the worked examples cited throughout this guide — mentions an abandoned hypothesis, a retracted finding, or a pilot-driven pivot anywhere in its Design section, even though real DSR projects go through exactly that. Section 7 presents the *idealized* top-down logic (theory → requirement → design); if your actual process included dead ends, that belongs in an internal research record, not the manuscript.
+
 ---
 
 ## 8. Demonstration (DSRM Activity 4)

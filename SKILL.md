@@ -10,7 +10,7 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.5'
+  version: '1.6'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
