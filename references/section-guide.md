@@ -166,6 +166,49 @@ Abbasi et al. (2024) argue that theory-guided abstraction "is the key to ensurin
 - Because reviewers of AI-artifact DSR papers are unusually alert to "is this just an application of an existing model to a new dataset," be explicit and honest about which pipeline components are genuinely novel vs. standard engineering (see the Novelty-column technique in §7.1 below) — this pre-empts the single most common desk-reject reason for computational DSR submissions.
 - Your Evaluation needs the extra statistical rigor computational/ML reviewers expect — see §9.5.
 
+### The Six Impediments and How to Preempt Each
+Abbasi et al. (2024) distilled six recurring impediments from ~300 ISR manuscripts and 7 years of editors'-panel Q&A on AI-related design research. Each is a specific, recognizable reviewer move — know which one you're facing (or pre-empting) and which section of your paper is the right place to handle it. `worked-examples.md` Cases 8-9 show two papers doing this in practice.
+
+| # | Impediment | What the reviewer says | Where to handle it in your paper | Concrete technique |
+|---|---|---|---|---|
+| I1 | **Moving target** — the SOTA shifted since you submitted | "The SOTA for X is no longer [abc]; recent work shows it's [xyz]-based" | Design & Development, via your abstraction level | Anchor the artifact to a **named theory or design framework** so the current architecture is presented as *one instantiation* of a durable design rationale, not the contribution itself (see abstraction spectrum below) — e.g., Li et al. (2020) framed their ML classifier as an instantiation of the **BOLT design theory**, so SOTA text-classification churn became irrelevant to the paper's actual claim |
+| I2 | **Incommensurable perspectives** — conceptual-DSR reviewer vs. algorithmic reviewer give conflicting demands | One reviewer wants field studies/kernel-theory depth; another wants six more benchmarks and an ablation of the embedding layer | Explicitly state your position on the abstraction spectrum (below) early, so both reviewer types calibrate expectations to the same target | Don't try to satisfy both demands maximally — state which side of the spectrum you're closer to and let that be the shared reference point for what "enough" evaluation/theory looks like |
+| I3 | **Idiosyncratic instantiation** — domain *application* mistaken for domain *adaptation* | "The paper needs stronger claims of generalizability"; "why does performance differ between case 1 and case 2?" | Literature Review (define the domain-specific problem characteristics) + Discussion (generalizability claims) | Show that the *characteristics of the problem* shaped specific design choices (domain **adaptation**), not just that you ran a generic pipeline on a new dataset (domain **application**) — see Desirable Traits below |
+| I4 | **Prediction dilemma** — "so what" for predictive/prescriptive gains | "You're 5% more accurate than the benchmark — so what does that mean?" | Evaluation (link metric deltas to downstream use) + Discussion (operational utility) | Translate the performance delta into a stated **unit of impact** (user, firm, industry, society — see Necessary Characteristics below) via a user study, economic-value calculation, or field deployment metric, not accuracy/F1 alone — Lee & Ram (2024) paired their classifier with a user experiment showing higher trust/satisfaction, not just an accuracy gain |
+| I5 | **Computation over representation** — knowledge/representation artifacts judged by computational-novelty norms | "This isn't necessary in the age of self-supervised foundation models" | Introduction/Literature Review — position the artifact type explicitly | Argue why the representation/knowledge artifact is a **prerequisite** for, not a competitor to, computational ML approaches — Etudo & Yoon (2024) positioned their belief ontology as an "essential first step" that any downstream detection model requires |
+| I6 | **Generative artifact divide** — access/compute disparities + no objective way to evaluate generated output | "Please benchmark against the 65B-parameter version"; "how do you objectively measure output quality?" | Evaluation — state evaluation-metric choices and resource constraints explicitly | Be upfront about compute/access constraints as a scoping decision, not an oversight; combine human evaluation with whatever objective proxy metrics exist for your output type, and acknowledge subjectivity rather than claiming false objectivity |
+
+**How to use this table**: don't try to preempt all six in every paper — identify which 2-3 are actually live risks for your specific artifact type (see Artifact Typology below) and address those explicitly; the rest are usually not a concern for a given submission.
+
+### Artifact Typology — Positioning Your Contribution
+Abbasi et al. (2024) group AI-related design artifacts into five types. State which type(s) your artifact is early in the Introduction or Literature Review — this is what lets reviewers apply the right evaluation norms instead of defaulting to whichever norms they personally favor (the root cause of I2 and I5):
+
+- **Knowledge models**: conceptual models, ontologies (formal or lightweight), other knowledge representation/capture artifacts. Long IS tradition (modeling grammars, ontologies). Prone to I5 (computation over representation) — position as foundational/prerequisite work, not as a competitor to end-to-end learned models.
+- **Data management artifacts**: address data quality, collection, curation for ML/AI use (e.g., the "5Cs": conceptualize, collect, curate, consume, control).
+- **Predictive models**: forecast or classify from data — the closest to the "common task framework" world, most exposed to I1 (moving target) and I4 (prediction dilemma).
+- **Prescriptive models**: recommend/optimize actions, not just predict outcomes (e.g., decision-support and resource-allocation artifacts). Same I4 exposure as predictive models; footnote a for Table 1/2 in Abbasi et al. (2024) — for these, swap "predict" → "prescribe" and "accurate" → "optimal" throughout your evaluation framing.
+- **Generative models**: produce novel content (text, images, synthetic data) rather than a label or a score. Most exposed to I6 (access/compute divide, subjective evaluation).
+
+A single paper's artifact often spans more than one type (e.g., a knowledge artifact feeding a predictive model, as in Etudo & Yoon 2024) — name each component's type explicitly rather than forcing the whole system into one label.
+
+### The Abstraction Spectrum — A Compensatory Logic for Positioning Novelty
+Abbasi et al. (2024) propose a single spectrum spanning both the formal-DSR view of abstraction and the IS-data-science view, running from **emergent design insights** (new problem formulations, salient design-related findings — no formal theory required) through **theory-guided design** (an existing kernel theory informs specific design choices) to **formal design theory/design principles** (Walls et al. 1992-style testable propositions).
+
+- **The logic is compensatory, not additive**: a paper positioned farther left (emergent insights, no formal kernel theory) is not automatically weaker — but it needs to be stronger on *other* dimensions: novelty, depth of domain adaptation, interestingness, or methodological rigor. State explicitly where your paper sits and let that calibrate what reviewers should expect on the other dimensions.
+- **For insight-heavy papers with no formal kernel theory**, Abbasi et al. (2024) suggest framing the contribution using the **"three I's"**: does the work push boundaries or offer a fresh perspective (**interestingness**)? are the implications for research/practice substantial (**impact**)? does it connect to and extend the IS cumulative tradition (**integration**)? Lee et al. (2024)'s Guided Diverse Concept Miner paper used exactly this framing — no kernel theory, but a novel 2×2 problem mapping plus three named desiderata (interpretability, diversity, relevance) carried the contribution.
+- **For theory-guided or design-theory papers**, this is the same move as §6a's Kernel Theory / Metarequirements / Metadesign chain — being further right on the spectrum is what lets a paper survive SOTA churn (I1), since the contribution is the theory-guided design logic, not the specific architecture.
+
+### Desirable Traits — Domain Adaptation and Sociotechnical Alignment
+Two traits Abbasi et al. (2024) flag as what makes AI-related design research distinctively *IS* research rather than a CS/ML paper wearing an IS citation list:
+
+- **Rich domain adaptation, not domain application.** Domain *application* is "we ran a general-purpose method on a new dataset." Domain *adaptation* is "the specific characteristics of this problem required specific, justified design choices." If you can't point to a design decision that exists *because of* your domain's characteristics (and would be wrong for a different domain), you're at risk of I3. Going "the last research mile" (Nunamaker et al. 2015) — deep contextualization, not just a new application context — is the standard reviewers increasingly hold papers to given how capable general-purpose foundation models have become.
+- **Sociotechnical axis alignment.** Connect the artifact to IS's "axis of cohesion" (Sarker et al. 2019) — the interplay of people, process, and technology — rather than treating the artifact as a pure technical contribution. This includes considering **humanistic outcomes** (fairness, wellbeing, accessibility) alongside the more common **instrumental outcomes** (accuracy, efficiency, profit); Sarker et al. (2019) found humanistic outcomes underrepresented in published IS design research. Zhang & Xu (2024) is the paper's own example: a catastrophe-insurance fairness artifact that ties a technical contribution (fair risk-load allocation) to a humanistic one (disparate impact on already-vulnerable groups).
+
+### Necessary Characteristics (Not Compensable by Any of the Above)
+Abbasi et al. (2024) are explicit that artifact typology, the abstraction spectrum, and desirable traits are not a substitute for baseline requirements — they help you *position* a paper that already clears this bar, not excuse one that doesn't:
+- **Novelty**, per Gregor & Hevner's (2013) improvement/exaptation/invention framing — still required regardless of where you sit on the abstraction spectrum.
+- **Downstream impact**, stated in terms of a specific **unit of impact**: user/customer, functional area, firm, industry, economy, or society. Naming which unit your contribution operates at is itself useful — it's the direct answer to I4's "so what."
+
 ---
 
 ## 6. Research Methodology / Research Approach
@@ -493,6 +536,14 @@ Every element this guide's §10-§11 calls for is still present in both variants
 ### For AI/Computational-Artifact DSR (see §5a)
 - Rai, A. (2017). Editor's comments: Diversity of design science research. MIS Quarterly, 41(1), iii-xviii.
 - Abbasi, A., Parsons, J., Pant, G., Sheng, O. R. L., & Sarker, S. (2024). Pathways for design research on artificial intelligence. Information Systems Research, 35(2), 441-459.
+- Sarker, S., Chatterjee, S., Xiao, X., & Elbanna, A. (2019). The sociotechnical axis of cohesion for the IS discipline: Its historical legacy and its continued relevance. MIS Quarterly, 43(3), 695-719.
+- Nunamaker Jr, J. F., Twyman, N. W., Giboney, J. S., & Briggs, R. O. (2015). Creating high-value real-world impact through systematic programs of research. MIS Quarterly, 39(2), 343-348.
+- Examples cited in §5a's impediment table and `worked-examples.md` Cases 8-9:
+  - Etudo, U., & Yoon, V. Y. (2024). Ontology-based information extraction for labeling radical online content using distant supervision. Information Systems Research, 35(1), 203-225.
+  - Li, J., Larsen, K., & Abbasi, A. (2020). TheoryOn: A design framework and system for unlocking behavioral knowledge through ontology learning. MIS Quarterly, 44(4), 1733-1772.
+  - Lee, K., & Ram, S. (2024). Explainable deep learning for false information identification: An argumentation theory approach. Information Systems Research, 35(2), 890-907.
+  - Lee, D., Cheng, Z., Mao, C., & Manzoor, E. (2024). Guided diverse concept miner (GDCM): Uncovering relevant constructs for managerial insights from text. Information Systems Research (Articles in Advance). https://doi.org/10.1287/isre.2020.0494
+  - Zhang, N., & Xu, H. (2024). Fairness of ratemaking for catastrophe insurance: Lessons from machine learning. Information Systems Research, 35(2), 469-488.
 
 ### Recent Worked Examples Cited Throughout This Guide
 - Liu, J., Wang, G., Zhao, H., Lu, M., Huang, L., & Chen, G. (2025). Beyond complements and substitutes: A graph neural network approach for collaborative retail sales forecasting. Information Systems Research (Articles in Advance). https://doi.org/10.1287/isre.2023.0773

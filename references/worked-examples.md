@@ -1,4 +1,4 @@
-# Seven Worked DSR Examples
+# Nine Worked DSR Examples
 
 Cases 1-4 are from Peffers, Tuunanen, Rothenberger, & Chatterjee (2007), who validated the DSRM by retroactively applying it to four already-published IS studies, one per research entry point. These are condensed, structure-preserving summaries — use them as models for how much detail to put in each activity, and how to phrase the transition from one activity to the next. Short quotations are marked; everything else is paraphrased.
 
@@ -9,6 +9,8 @@ Case 6 is a 2025 top-journal AI/computational-artifact example — it uses the I
 Case 7 is a second, earlier (2023) computational-artifact example from the same journal. It is described only where it *differs* from Case 6 — read Case 6 first. Comparing the two is what motivated generalizing §5a, §6a, §9.5, and §11a to describe a range rather than one fixed pattern: don't treat any single case's exact choices (which significance test, whether there's a Novelty column, which compressed-structure variant) as the one correct way to write a computational-DSR paper.
 
 Use this file when you're stuck on "how much should I actually write for Activity X" — see how little text a well-executed real paper spent on some activities (e.g., Demonstration) and how much it spent on others (e.g., Design and Development).
+
+Cases 8-9 are a **different kind of case** from 1-7. They don't walk through the six DSRM activities — Abbasi et al. (2024) (the same source as §5a's impediment table and abstraction-spectrum discussion) describes them only in terms of how the published paper's positioning *navigated specific reviewer impediments* during peer review. Use Cases 8-9 when you're stuck not on "how much to write" but on "how do I actually answer this specific reviewer objection" — they show the impediment table in §5a applied to real papers.
 
 ---
 
@@ -140,9 +142,43 @@ Read Case 6 first — this entry only records where this paper does something di
 
 ---
 
+## Case 8: Etudo & Yoon (2024) — Navigating "Computation over Representation" and "Moving Target" via Artifact Typology
+
+**Source**: Etudo, U., & Yoon, V. Y. (2024), "Ontology-Based Information Extraction for Labeling Radical Online Content Using Distant Supervision," *Information Systems Research*, 35(1), 203-225. Described here as reported by Abbasi et al. (2024) Table 3 and §4.1.3/§4.2.2, not from the original paper directly.
+
+**The artifact**: a belief ontology (capturing radicalization ideology knowledge) that feeds a downstream frame resonance detection system (FRDS) — a knowledge model paired with a predictive/ML component, in the §5a artifact-typology sense.
+
+**Impediments faced and how positioning addressed them**:
+- **Computation over representation** — the review team questioned the ontology's novelty from a "pure computational design" standpoint, and pushed for extensive benchmarking of ML text-classification approaches (e.g., brute-force LLM fine-tuning on labeled data) instead. The authors argued that large-scale collection of ideology knowledge was a **prerequisite** — "no ML-based detection systems could exist" without it — reframing the artifact as a knowledge model rather than a computational artifact, which shifted which evaluation norms applied (§5a's Artifact Typology).
+- **Moving target** — because the FRDS ML component was designed as a *consequent* of the belief-ontology artifact rather than the paper's core claim, SOTA churn in deep-learning text classification became largely irrelevant to the paper's actual contribution.
+- **Idiosyncratic instantiation** — the paper scoped itself explicitly around *belief ontology construction* (not generic radical-content detection), which pre-empted "why does this only work in this domain" pushback by making the domain-specific scope the point of the contribution, not a limitation of it.
+- **Incommensurable perspectives** — extensive-methodological-novelty demands from IS-data-science-minded reviewers were managed by moving the paper's positioning further toward the design-theory end of the abstraction spectrum (§5a) — theory-guided design (collective action framing theory) of a three-artifact system, rather than a single benchmarked model.
+- **Necessary characteristics**: novelty via the ontology artifact itself embedded in a three-pronged discovery/detection system; downstream impact via a deployed prototype.
+
+**Takeaway for your own paper**: if your artifact bundles a knowledge/representation component with a downstream ML component, decide *which one is the paper's actual claim* and frame the other as its prerequisite or consequent — this single framing choice determines which of the six impediments you're even exposed to.
+
+---
+
+## Case 9: Li, Larsen & Abbasi (2020) — Navigating "Moving Target" and "Incommensurable Perspectives" via the Abstraction Spectrum
+
+**Source**: Li, J., Larsen, K., & Abbasi, A. (2020), "TheoryOn: A Design Framework and System for Unlocking Behavioral Knowledge Through Ontology Learning," *MIS Quarterly*, 44(4), 1733-1772. Described here as reported by Abbasi et al. (2024) Table 3 and §4.2.2/§4.3.2, not from the original paper directly. (Not to be confused with Case 5's Xia et al. 2024 JMIS paper — different artifact, different journal.)
+
+**The artifact**: BOLT (Behavioral Ontology Learning from Text), a design theory, instantiated as TheoryOn, a predictive/ontology-learning system for extracting behavioral knowledge from text corpora.
+
+**Impediments faced and how positioning addressed them**:
+- **Moving target** — by proposing BOLT as a formal design theory and presenting TheoryOn as *one instantiation* of it, reviewer questions about how the system compared with the latest deep-learning text-classification advances became questions about the theory's validity, not about whether the specific 2020-era architecture was already obsolete.
+- **Incommensurable perspectives** — some reviewers wanted more methodological novelty in the ML/deep-learning architecture itself. The authors managed this by explicitly positioning the paper further right on the abstraction spectrum (§5a) — closer to design-science formalism, further from IS-data-science/analytics norms — which reset what "enough" methodological novelty meant for this paper.
+- **Idiosyncratic instantiation** — the paper explicitly scoped itself to *disembedding behavioral knowledge* specifically (not general NLP/text categorization), pre-empting "why doesn't this generalize to X" pushback by making that scope the domain-adaptation contribution itself.
+- **Prediction dilemma** — addressed directly in Evaluation: extensive benchmarking against existing ontology-learning alternatives per component, an experiment showing performance deltas improved *users'* task performance and perceived utility (not just accuracy), plus a qualitative applicability check via a focus group.
+- **Necessary characteristics**: novelty via tackling the specific problem of disembedding behavioral knowledge with a named design framework and system; downstream impact via both user-study results and reported field-usage metrics (engagement, reach) for a deployed prototype.
+
+**Takeaway for your own paper**: "moving target" and "incommensurable perspectives" are often the *same underlying fix* — state a formal design theory (or explicitly commit to a point on the abstraction spectrum) so that both the SOTA-churn objection and the "not enough ML novelty" objection get redirected toward evaluating the theory/positioning instead of the specific architecture.
+
+---
+
 ## Cross-Case Pattern: What Stays Constant Regardless of Entry Point or Convention
 
-Across all seven cases, six things hold regardless of where the research started or which structuring convention it used:
+Across Cases 1-7 (which share the DSRM-activity structure that this pattern describes; Cases 8-9 serve the different purpose described in their own intro above), six things hold regardless of where the research started or which structuring convention it used:
 1. **The six activities are always present in the final paper**, even when the paper doesn't use DSRM language at all (Cases 5-7) or the original research didn't use it (Cases 1-4 as retrofitted by Peffers et al.).
 2. **Design & Development is always the longest section.** Across all seven cases, the researchers spent the most space explaining *design decisions and their theoretical grounding* — this validates the section-guide's advice to allocate ~30-40% of the paper to Artifact Design & Development, whichever convention names it.
 3. **Evaluation always compares back to stated Objectives/Metarequirements/Hypotheses from earlier in the paper**, not to some generic notion of "success." If you cannot draw a line from your Evaluation results back to a specific requirement or hypothesis stated earlier, the evaluation is under-specified.

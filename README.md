@@ -26,7 +26,7 @@ dsr-paper-writing/
     ├── section-guide.md                  # Detailed section-by-section writing guide
     ├── research-questions.md             # DSR research question formulation guide + practical worksheet
     ├── checklist.md                      # Quality validation checklist + reviewer-objection playbook
-    ├── worked-examples.md                # Seven fully worked examples: four DSRM entry points + one ISDT-structured case + two contrasting AI/computational-DSR cases
+    ├── worked-examples.md                # Nine worked examples: four DSRM entry points + one ISDT-structured case + two contrasting AI/computational-DSR cases + two AI-DSR impediment-navigation cases
     ├── visual-elements.md                # Table-vs-prose decision logic + a 6-type figure taxonomy with style conventions
     └── images/                           # 10 real figures reproduced from Cases 5-7 for quick visual reference (see visual-elements.md for attribution)
 ```
@@ -41,7 +41,7 @@ dsr-paper-writing/
 
 ### Section Guide (`references/section-guide.md`)
 - Detailed instructions for all 12 paper sections (Title through References)
-- §5a: the "computational design research" framing (Rai 2017; Abbasi et al. 2024) for AI/ML-artifact DSR papers — flagged as a recent (2024+) convention, not a rigor requirement, with a pre-2024 counterexample
+- §5a: the "computational design research" framing (Rai 2017; Abbasi et al. 2024) for AI/ML-artifact DSR papers — flagged as a recent (2024+) convention, not a rigor requirement, with a pre-2024 counterexample; also Abbasi et al. (2024)'s six recurring AI-DSR review impediments with a preemption technique per impediment, the five-type artifact typology, the abstraction spectrum (compensatory logic for positioning novelty), and desirable traits (domain adaptation, sociotechnical alignment)
 - §6a: the ISDT-based structuring alternative (Walls et al. 1992) to DSRM-activity-labeled Methodology + Artifact Design, including a variant where different design elements are grounded in different theories under one self-authored framework rather than a single kernel theory
 - §9.5: additional evaluation rigor for computational/predictive artifacts — multiple robustness-reporting and significance-testing options (multi-seed repetition vs. repeated cross-validation; Diebold-Mariano vs. Tukey-Kramer, etc.), component-level ablation, and an explanatory/exploratory-analysis convention
 - §11a: two contrasting compressed back-half structures used by computational-DSR journal papers (dropping Discussion/Conclusion entirely, vs. keeping "Conclusion" but folding Limitations into it)
@@ -75,7 +75,8 @@ dsr-paper-writing/
 - A fifth walkthrough (Xia, Shen, Fan & Wang 2024, *JMIS*) showing the ISDT convention end-to-end: single Kernel Theory/Metarequirements/Metadesign/Testable Hypotheses table, merged Demonstration+Evaluation, standalone Limitations section, and zero citations to Peffers et al. (2007)
 - A sixth walkthrough (Liu et al. 2025, *ISR*) showing a computational-DSR AI/ML artifact that combines the ISDT convention, the compressed back-half structure, and genre-specific rigor techniques (Novelty-tagged requirements table, named design principles, statistical significance testing, quantified economic value, a methodological transfer table) all at once
 - A seventh walkthrough (Chen et al. 2023, *ISR*), deliberately written as a diff against the sixth — same journal, same computational-DSR family, but no Rai/Abbasi framing, multi-theory (not single-kernel-theory) grounding, a simpler requirements table, different robustness/significance-testing choices, and a third back-half compression variant — used to show these techniques are optional and vary, not a fixed checklist
-- Cross-case patterns: what stays constant across all seven regardless of entry point or structuring convention, including that conventions stack rather than compete, and that any single technique's frequency across the seven cases is a rough signal of how optional it is
+- Cross-case patterns: what stays constant across Cases 1-7 regardless of entry point or structuring convention, including that conventions stack rather than compete, and that any single technique's frequency across the seven cases is a rough signal of how optional it is
+- An eighth and ninth case (Etudo & Yoon 2024 and Li, Larsen & Abbasi 2020, both *ISR*/*MISQ*), a different kind of case: not DSRM-activity walkthroughs but impediment-navigation vignettes showing how each paper's positioning (artifact typology, abstraction spectrum) neutralized specific reviewer objections from §5a's six-impediment table
 
 ### Visual Elements (`references/visual-elements.md`)
 - Table-vs-prose decision logic derived from every table in Cases 5-7: when content must be a table (numeric comparisons), when it must be paired with full prose either before or after (qualitative design-rationale tables), and when it should stay prose-only (motivating/scene-setting exposition)

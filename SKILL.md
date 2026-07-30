@@ -10,7 +10,7 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.6'
+  version: '1.7'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
@@ -59,12 +59,12 @@ A DSR paper typically follows this structure, mapping to the DSRM six activities
 
 Both conventions are legitimate DSR; which one to follow should match your target venue's own recent publication pattern (check 2-3 recent papers from the target journal/conference, or from your advisor/committee, before committing to a structure). See `references/section-guide.md` §6a for the ISDT variant in detail, and `references/worked-examples.md` Case 5 for a full worked example.
 
-**If your artifact is AI/ML-based** (an algorithm or learning system, not just a system that happens to call an ML library), see `references/section-guide.md` §5a on the "computational design research" framing (Rai 2017; Abbasi et al. 2024) — a citation and rigor convention that's become common in this space, though not the only way such papers get published (two contrasting real examples in `references/worked-examples.md` Cases 6-7).
+**If your artifact is AI/ML-based** (an algorithm or learning system, not just a system that happens to call an ML library), see `references/section-guide.md` §5a on the "computational design research" framing (Rai 2017; Abbasi et al. 2024) — a citation and rigor convention that's become common in this space, though not the only way such papers get published (two contrasting real examples in `references/worked-examples.md` Cases 6-7). §5a also covers Abbasi et al. (2024)'s six recurring reviewer impediments for AI-related DSR (moving target, incommensurable perspectives, idiosyncratic instantiation, prediction dilemma, computation-over-representation, generative artifact divide) with a concrete preemption technique for each, plus the artifact typology (knowledge / data management / predictive / prescriptive / generative), the abstraction spectrum for positioning novelty, and the desirable-traits (domain adaptation, sociotechnical alignment) that reviewers of AI-DSR papers look for — see `references/worked-examples.md` Cases 8-9 for two published papers applying this to real reviewer objections.
 
 For detailed section-by-section writing instructions, load `references/section-guide.md`.
 For research question formulation guidance, load `references/research-questions.md`.
 For the evaluation checklist, load `references/checklist.md`.
-For seven fully worked DSRM examples (four from Peffers et al. 2007's own demonstration cases, one ISDT-structured journal example, two contrasting AI/computational-DSR journal examples), load `references/worked-examples.md`.
+For nine worked examples, load `references/worked-examples.md`: seven fully worked DSRM cases (four from Peffers et al. 2007's own demonstration cases, one ISDT-structured journal example, two contrasting AI/computational-DSR journal examples), plus two impediment-navigation cases showing published AI-DSR papers overcoming specific reviewer objections via the §5a framework.
 For guidance on when to use a table vs. prose, and what kind of figure belongs where (with real style examples), load `references/visual-elements.md`.
 
 ## Instructions
