@@ -10,14 +10,14 @@ description: >
   writing instructions, style conventions, common patterns, and evaluation checklists.
 metadata:
   author: xiejianing147
-  version: '1.7'
+  version: '1.8'
   domain: Information Systems / Design Science Research
   sources: >
     Peffers et al. (2007) JMIS; Thuan et al. (2019) CAIS;
     Hevner et al. (2004) MISQ; Gregor & Hevner (2013) MISQ;
     Walls, Widmeyer & El Sawy (1992) ISR; Xia, Shen, Fan & Wang (2024) JMIS;
     Rai (2017) MISQ; Abbasi et al. (2024) ISR; Liu et al. (2025) ISR;
-    Chen et al. (2023) ISR
+    Chen et al. (2023) ISR; Larsen et al. (2025) MISQ
 ---
 
 # Design Science Research Paper Writing Guide
@@ -60,6 +60,8 @@ A DSR paper typically follows this structure, mapping to the DSRM six activities
 Both conventions are legitimate DSR; which one to follow should match your target venue's own recent publication pattern (check 2-3 recent papers from the target journal/conference, or from your advisor/committee, before committing to a structure). See `references/section-guide.md` §6a for the ISDT variant in detail, and `references/worked-examples.md` Case 5 for a full worked example.
 
 **If your artifact is AI/ML-based** (an algorithm or learning system, not just a system that happens to call an ML library), see `references/section-guide.md` §5a on the "computational design research" framing (Rai 2017; Abbasi et al. 2024) — a citation and rigor convention that's become common in this space, though not the only way such papers get published (two contrasting real examples in `references/worked-examples.md` Cases 6-7). §5a also covers Abbasi et al. (2024)'s six recurring reviewer impediments for AI-related DSR (moving target, incommensurable perspectives, idiosyncratic instantiation, prediction dilemma, computation-over-representation, generative artifact divide) with a concrete preemption technique for each, plus the artifact typology (knowledge / data management / predictive / prescriptive / generative), the abstraction spectrum for positioning novelty, and the desirable-traits (domain adaptation, sociotechnical alignment) that reviewers of AI-DSR papers look for — see `references/worked-examples.md` Cases 8-9 for two published papers applying this to real reviewer objections.
+
+**For the validity vocabulary in your Evaluation section**, see `references/section-guide.md` §9.4 on the design science validity framework (Larsen et al. 2025, *MISQ*) — a DSR-native alternative to the internal/external/construct/conclusion validity taxonomy borrowed from behavioral science, organized around three knowledge-claim types (criterion, causal, context) each mapped to a specific validity subtype, decision rule, and evaluation procedure, with guidance on when to layer it against the older four-validity vocabulary instead of replacing it.
 
 For detailed section-by-section writing instructions, load `references/section-guide.md`.
 For research question formulation guidance, load `references/research-questions.md`.

@@ -13,6 +13,7 @@ This skill provides section-by-section writing guidance for DSR papers, synthesi
 - **Walls, Widmeyer & El Sawy (1992)** — Information System Design Theory (ISDT), the alternative structuring convention many published DSR papers use in place of explicit DSRM activity labels (*ISR*)
 - **Rai (2017)** and **Abbasi et al. (2024)** — the "computational design research" framing and citation convention for AI/ML-artifact DSR papers (*MISQ* / *ISR*)
 - **Liu et al. (2025)** and **Chen et al. (2023)** — two contrasting computational-DSR journal examples (both *ISR*) used throughout to show that AI/ML-artifact conventions vary by paper, not by one fixed template
+- **Larsen, Lukyanenko, Mueller, Storey, VanderMeer, Parsons & Hovorka (2025)** — the design science validity framework, a DSR-native alternative to the behavioral-science-borrowed internal/external/construct/conclusion validity taxonomy (*MISQ*)
 
 The skill covers **three structuring conventions** side by side: the DSRM-activity-labeled convention (from Peffers et al.), the ISDT convention (Kernel Theory / Metarequirements / Metadesign / Testable Hypotheses, from Walls et al.), and a compressed back-half structure (fewer, differently-scoped sections than the textbook Discussion+Conclusion split) common in computational/AI-artifact DSR papers — since all three appear regularly in published DSR papers and the right choice depends on target-venue house style, not on one being more rigorous than the other. See `section-guide.md` §6a, §5a, §11a, and `worked-examples.md` Cases 5-7.
 
@@ -43,6 +44,7 @@ dsr-paper-writing/
 - Detailed instructions for all 12 paper sections (Title through References)
 - §5a: the "computational design research" framing (Rai 2017; Abbasi et al. 2024) for AI/ML-artifact DSR papers — flagged as a recent (2024+) convention, not a rigor requirement, with a pre-2024 counterexample; also Abbasi et al. (2024)'s six recurring AI-DSR review impediments with a preemption technique per impediment, the five-type artifact typology, the abstraction spectrum (compensatory logic for positioning novelty), and desirable traits (domain adaptation, sociotechnical alignment)
 - §6a: the ISDT-based structuring alternative (Walls et al. 1992) to DSRM-activity-labeled Methodology + Artifact Design, including a variant where different design elements are grounded in different theories under one self-authored framework rather than a single kernel theory
+- §9.4: the design science validity framework (Larsen et al. 2025) as a DSR-native alternative to the borrowed internal/external/construct/conclusion validity taxonomy — three knowledge-claim types (criterion, causal, context) each mapped to a validity subtype and evaluation procedure, a decision rule for which leaf-node validity type applies, a worked example (Koornneef et al. 2020), and guidance on layering it against traditional venue-expected validity language rather than replacing it
 - §9.5: additional evaluation rigor for computational/predictive artifacts — multiple robustness-reporting and significance-testing options (multi-seed repetition vs. repeated cross-validation; Diebold-Mariano vs. Tukey-Kramer, etc.), component-level ablation, and an explanatory/exploratory-analysis convention
 - §11a: two contrasting compressed back-half structures used by computational-DSR journal papers (dropping Discussion/Conclusion entirely, vs. keeping "Conclusion" but folding Limitations into it)
 - Requirements-table "Novelty" column technique; naming design principles memorably; quantifying business/economic value; the methodological "transfer table" technique — all flagged as strong optional devices, not required components
@@ -66,7 +68,7 @@ dsr-paper-writing/
 - DSRM process completeness check
 - Knowledge contribution assessment (Gregor & Hevner 2013)
 - Structural completeness checklist
-- 14 common pitfalls to avoid, including statistical-rigor gaps and undifferentiated requirements tables in computational/AI-artifact papers
+- 15 common pitfalls to avoid, including statistical-rigor gaps, undifferentiated requirements tables in computational/AI-artifact papers, and unstated/unmatched validity claims (Larsen et al. 2025)
 - Evaluation method selection guide, with a computational/ML-artifact rigor baseline (multi-seed reporting, significance testing, ablation)
 - Anticipating reviewer questions: DSR vs. action research, and justifying non-linear DSRM sequencing
 
